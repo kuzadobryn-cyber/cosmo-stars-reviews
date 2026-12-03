@@ -2,115 +2,89 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#160d2d">
 <title>COSMO STAR — Отзывы</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;padding:20px 16px calc(30px + env(safe-area-inset-bottom));
- min-height:100vh;color:white;font-family:Arial,sans-serif;
- background:radial-gradient(ellipse at 50% -10%,#65309b,#281344 42%,#0b0716);
-}
+body{margin:0;padding:20px 16px calc(30px + env(safe-area-inset-bottom));min-height:100vh;color:white;font-family:Arial,sans-serif;background:radial-gradient(ellipse at 50% -10%,#65309b,#281344 42%,#0b0716)}
 header{text-align:center;padding:24px 0 18px}
 .logo{font-size:54px}
 h1{font-size:30px;margin:8px 0;color:#ead6ff}
 .sub,.muted{color:#c3afd9;font-size:13px;line-height:1.5}
-.box,.card{
- background:#ffffff10;border:1px solid #ffffff20;
- border-radius:19px;padding:17px;margin:13px 0;
-}
+.box,.card{background:#ffffff10;border:1px solid #ffffff20;border-radius:19px;padding:17px;margin:13px 0}
 .rating{text-align:center}
 .big{font-size:36px;font-weight:800}
 .stars{color:#ffd45a;font-size:21px;letter-spacing:2px}
-button{
- border:0;border-radius:14px;padding:14px 16px;
- font-size:15px;font-weight:700;cursor:pointer;
-}
-.primary{
- width:100%;color:white;
- background:linear-gradient(100deg,#a855f7,#7135d5);
-}
+button{border:0;border-radius:14px;padding:14px 16px;font-size:15px;font-weight:700;cursor:pointer}
+.primary{width:100%;color:white;background:linear-gradient(100deg,#a855f7,#7135d5)}
 .secondary{background:#ffffff18;color:white}
 .approve{background:#237b52;color:white;flex:1}
 .reject{background:#963d55;color:white;flex:1}
 .panel{display:none}
-.cardhead,.actions{
- display:flex;justify-content:space-between;
- align-items:center;gap:9px
-}
+.cardhead,.actions{display:flex;justify-content:space-between;align-items:center;gap:9px}
 .name{font-weight:700}
 .date{font-size:12px;color:#a99bbd;margin-top:9px}
-.reviewtext{
- line-height:1.5;margin-top:12px;
- overflow-wrap:anywhere;white-space:pre-wrap
-}
-textarea{
- width:100%;min-height:110px;resize:vertical;
- background:#160f2b;color:white;border:1px solid #76549a;
- border-radius:12px;padding:13px;margin:12px 0;font:inherit
-}
+.reviewtext{line-height:1.5;margin-top:12px;overflow-wrap:anywhere;white-space:pre-wrap}
+textarea{width:100%;min-height:110px;resize:vertical;background:#160f2b;color:white;border:1px solid #76549a;border-radius:12px;padding:13px;margin:12px 0;font:inherit}
 .picker{font-size:35px;color:#777;margin:10px 0}
 .picker span{cursor:pointer;padding:2px}
 .picker span.active{color:#ffd34f}
-#message{min-height:22px;margin:12px 2px;color:#ead6ff;font-size:14px}
+#message{min-height:22px;margin:12px 2px;color:#ead6ff;font-size:14px;overflow-wrap:anywhere}
 .admin{border-color:#d5a5ff}
 .tag{font-size:12px;color:#e5c5ff;margin-top:8px}
 footer{text-align:center;color:#907da9;font-size:12px;margin:28px 0 8px}
-button:disabled{opacity:.6}
+button:disabled{opacity:.6;cursor:wait}
 </style>
 </head>
 
 <body>
 
 <header>
- <div class="logo">🌌⭐</div>
- <h1>COSMO STAR</h1>
- <div class="sub">Отзывы покупателей</div>
+<div class="logo">🌌⭐</div>
+<h1>COSMO STAR</h1>
+<div class="sub">Отзывы покупателей</div>
 </header>
 
 <section class="box rating">
- <div class="big" id="average">—</div>
- <div class="stars">★★★★★</div>
- <div class="muted" id="count">Отзывы наших покупателей</div>
+<div class="big" id="average">—</div>
+<div class="stars">★★★★★</div>
+<div class="muted" id="count">Отзывы наших покупателей</div>
 </section>
 
 <button class="primary" id="openForm">✍️ ОСТАВИТЬ ОТЗЫВ</button>
-<div id="message" role="status"></div>
+<div id="message"></div>
 
 <section id="reviewForm" class="box panel">
- <h3>⭐ Твой отзыв</h3>
- <div class="muted">Выбери оценку</div>
+<h3>⭐ Твой отзыв</h3>
+<div class="muted">Выбери оценку</div>
 
- <div class="picker" id="picker">
-  <span data-n="1">★</span>
-  <span data-n="2">★</span>
-  <span data-n="3">★</span>
-  <span data-n="4">★</span>
-  <span data-n="5">★</span>
- </div>
+<div class="picker" id="picker">
+<span data-n="1">★</span>
+<span data-n="2">★</span>
+<span data-n="3">★</span>
+<span data-n="4">★</span>
+<span data-n="5">★</span>
+</div>
 
- <textarea id="reviewText" maxlength="1000"
- placeholder="Расскажи о своём опыте..."></textarea>
+<textarea id="reviewText" maxlength="1000" placeholder="Расскажи о своём опыте..."></textarea>
 
- <button class="primary" id="send">Отправить на проверку</button>
- <p class="muted">Отзыв появится после проверки администратором.</p>
+<button class="primary" id="send">Отправить на проверку</button>
+<p class="muted">Отзыв появится после проверки администратором.</p>
 </section>
 
 <section>
- <h3>💜 Последние отзывы</h3>
- <div id="reviewList" class="muted">Загружаем отзывы...</div>
+<h3>💜 Последние отзывы</h3>
+<div id="reviewList" class="muted">Загружаем отзывы...</div>
 </section>
 
 <section id="adminPanel" class="box panel admin">
- <h3>🛡️ Личная модерация</h3>
- <div class="muted">
-  Здесь видны Telegram ID авторов. Проверяй покупку перед одобрением.
- </div>
- <button class="secondary" id="refresh">Обновить</button>
- <div id="pendingList"></div>
+<h3>🛡️ Личная модерация</h3>
+<div class="muted">Здесь видны Telegram ID авторов. Проверяй покупку перед одобрением.</div>
+<button class="secondary" id="refresh">Обновить</button>
+<div id="pendingList"></div>
 </section>
 
 <footer>COSMO STAR · Спасибо, что выбираете нас 💜</footer>
@@ -121,12 +95,14 @@ button:disabled{opacity:.6}
 const tg = window.Telegram?.WebApp;
 
 if(tg){
- tg.ready();
- tg.expand();
+  tg.ready();
+  tg.expand();
 }
 
-/* ПРАВИЛЬНЫЙ АДРЕС SUPABASE */
 const API_URL = "https://wmygoayyylnlmnpudgaj.supabase.co/functions/v1";
+
+/* Публичный ключ Supabase */
+const SUPABASE_KEY = "sb_publishable_VwshPRWAD-yCQghPweb67A_X4IAC0Kl";
 
 const initData = tg?.initData || "";
 let selectedRating = 5;
@@ -134,59 +110,70 @@ let selectedRating = 5;
 const $ = id => document.getElementById(id);
 
 function say(message){
- $("message").textContent = message;
+  $("message").textContent = message;
 }
 
 /* ЗАПРОСЫ К SUPABASE */
 async function api(action, extra = {}){
 
- const response = await fetch(API_URL + "/reviews",{
-  method:"POST",
-  headers:{
-   "Content-Type":"application/json"
-  },
-  body:JSON.stringify({
-   action:action,
-   initData:initData,
-   ...extra
-  })
- });
+  const response = await fetch(API_URL + "/reviews", {
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "apikey":SUPABASE_KEY
+    },
+    body:JSON.stringify({
+      action:action,
+      initData:initData,
+      ...extra
+    })
+  });
 
- const data = await response.json().catch(()=>{
-  return {error:"Сервер вернул некорректный ответ"};
- });
+  const responseText = await response.text();
 
- if(!response.ok){
-  throw new Error(data.error || "HTTP ошибка: " + response.status);
- }
+  let data;
 
- return data;
+  try{
+    data = JSON.parse(responseText);
+  }catch{
+    data = {error:responseText};
+  }
+
+  if(!response.ok){
+    throw new Error(
+      data.message ||
+      data.error ||
+      data.msg ||
+      responseText ||
+      "HTTP ошибка: " + response.status
+    );
+  }
+
+  return data;
 }
 
 /* ВЫБОР ЗВЁЗД */
 function updatePicker(){
 
- document.querySelectorAll("#picker span").forEach(star=>{
+  document.querySelectorAll("#picker span").forEach(star=>{
 
-  const number = Number(star.dataset.n);
+    star.classList.toggle(
+      "active",
+      Number(star.dataset.n) <= selectedRating
+    );
 
-  star.classList.toggle(
-   "active",
-   number <= selectedRating
-  );
+  });
 
- });
 }
 
 document.querySelectorAll("#picker span").forEach(star=>{
 
- star.addEventListener("click",()=>{
+  star.addEventListener("click",()=>{
 
-  selectedRating = Number(star.dataset.n);
+    selectedRating = Number(star.dataset.n);
+    updatePicker();
 
-  updatePicker();
-
- });
+  });
 
 });
 
@@ -195,255 +182,252 @@ updatePicker();
 /* ОТКРЫТИЕ ФОРМЫ */
 $("openForm").addEventListener("click",()=>{
 
- if(!initData){
-  say("Открой Mini App через Telegram, чтобы оставить отзыв.");
-  return;
- }
+  if(!initData){
+    say("Открой Mini App через Telegram, чтобы оставить отзыв.");
+    return;
+  }
 
- $("reviewForm").style.display = "block";
+  $("reviewForm").style.display = "block";
 
- $("reviewForm").scrollIntoView({
-  behavior:"smooth",
-  block:"center"
- });
+  $("reviewForm").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
 
 });
 
 /* ОТПРАВКА ОТЗЫВА */
 $("send").addEventListener("click",async()=>{
 
- const review_text = $("reviewText").value.trim();
+  const review_text = $("reviewText").value.trim();
 
- if(!initData){
-  say("Открой приложение через Telegram.");
-  return;
- }
+  if(!initData){
+    say("Открой приложение через Telegram.");
+    return;
+  }
 
- if(review_text.length < 3){
-  say("Напиши отзыв хотя бы из 3 символов.");
-  return;
- }
+  if(review_text.length < 3){
+    say("Напиши отзыв хотя бы из 3 символов.");
+    return;
+  }
 
- const button = $("send");
+  const button = $("send");
+  button.disabled = true;
 
- button.disabled = true;
- say("Отправляем отзыв...");
+  say("Отправляем отзыв...");
 
- try{
+  try{
 
-  await api("submit",{
-   rating:selectedRating,
-   review_text:review_text
-  });
+    await api("submit",{
+      rating:selectedRating,
+      review_text:review_text
+    });
 
-  $("reviewText").value = "";
-  $("reviewForm").style.display = "none";
+    $("reviewText").value = "";
+    $("reviewForm").style.display = "none";
 
-  say("⭐ Отзыв отправлен на проверку!");
+    say("⭐ Отзыв отправлен на проверку!");
 
- }catch(error){
+  }catch(error){
 
-  say("Ошибка отправки: " + error.message);
+    say("Ошибка отправки: " + error.message);
 
- }finally{
+  }finally{
 
-  button.disabled = false;
+    button.disabled = false;
 
- }
+  }
 
 });
 
-/* СОЗДАНИЕ КАРТОЧКИ ОТЗЫВА */
+/* КАРТОЧКА ОТЗЫВА */
 function addReviewCard(item,target,moderation=false){
 
- const card = document.createElement("article");
- card.className = "card";
+  const card = document.createElement("article");
+  card.className = "card";
 
- const head = document.createElement("div");
- head.className = "cardhead";
+  const head = document.createElement("div");
+  head.className = "cardhead";
 
- const username = document.createElement("span");
- username.className = "name";
- username.textContent = item.username
-  ? "@" + item.username
-  : "Покупатель COSMO STAR";
+  const username = document.createElement("span");
+  username.className = "name";
+  username.textContent = item.username
+    ? "@" + item.username
+    : "Покупатель COSMO STAR";
 
- const stars = document.createElement("span");
- stars.className = "stars";
+  const stars = document.createElement("span");
+  stars.className = "stars";
 
- const rating = Math.max(0,Math.min(5,Number(item.rating)||0));
+  const rating = Math.max(0,Math.min(5,Number(item.rating)||0));
 
- stars.textContent =
-  "★".repeat(rating) + "☆".repeat(5-rating);
+  stars.textContent =
+    "★".repeat(rating) + "☆".repeat(5-rating);
 
- head.append(username,stars);
- card.append(head);
+  head.append(username,stars);
+  card.append(head);
 
- if(moderation){
+  if(moderation){
 
-  const telegramId = document.createElement("div");
-  telegramId.className = "tag";
-  telegramId.textContent = "Telegram ID: " + item.telegram_id;
+    const telegramId = document.createElement("div");
+    telegramId.className = "tag";
+    telegramId.textContent = "Telegram ID: " + item.telegram_id;
 
-  card.append(telegramId);
+    card.append(telegramId);
 
- }
+  }
 
- const text = document.createElement("div");
- text.className = "reviewtext";
- text.textContent = item.review_text || "";
+  const text = document.createElement("div");
+  text.className = "reviewtext";
+  text.textContent = item.review_text || "";
 
- card.append(text);
+  card.append(text);
 
- const date = document.createElement("div");
- date.className = "date";
+  const date = document.createElement("div");
+  date.className = "date";
 
- date.textContent = item.created_at
-  ? new Date(item.created_at).toLocaleDateString("ru-RU")
-  : "";
+  date.textContent = item.created_at
+    ? new Date(item.created_at).toLocaleDateString("ru-RU")
+    : "";
 
- card.append(date);
+  card.append(date);
 
- if(moderation){
+  if(moderation){
 
-  const actions = document.createElement("div");
-  actions.className = "actions";
+    const actions = document.createElement("div");
+    actions.className = "actions";
 
-  const approve = document.createElement("button");
-  approve.className = "approve";
-  approve.textContent = "✓ Одобрить";
+    const approve = document.createElement("button");
+    approve.className = "approve";
+    approve.textContent = "✓ Одобрить";
 
-  approve.onclick = ()=>{
-   moderate(item.id,"approve",approve);
-  };
+    approve.onclick = ()=>{
+      moderate(item.id,"approve",approve);
+    };
 
-  const reject = document.createElement("button");
-  reject.className = "reject";
-  reject.textContent = "✕ Отклонить";
+    const reject = document.createElement("button");
+    reject.className = "reject";
+    reject.textContent = "✕ Отклонить";
 
-  reject.onclick = ()=>{
-   moderate(item.id,"reject",reject);
-  };
+    reject.onclick = ()=>{
+      moderate(item.id,"reject",reject);
+    };
 
-  actions.append(approve,reject);
-  card.append(actions);
+    actions.append(approve,reject);
+    card.append(actions);
 
- }
+  }
 
- target.append(card);
+  target.append(card);
 
 }
 
-/* ЗАГРУЗКА ОПУБЛИКОВАННЫХ ОТЗЫВОВ */
+/* ЗАГРУЗКА ОТЗЫВОВ */
 async function loadReviews(){
 
- const list = $("reviewList");
+  const list = $("reviewList");
+  list.textContent = "Загружаем отзывы...";
 
- list.textContent = "Загружаем отзывы...";
+  try{
 
- try{
+    const data = await api("public_list");
 
-  const data = await api("public_list");
+    const reviews = Array.isArray(data.reviews)
+      ? data.reviews
+      : [];
 
-  const reviews = Array.isArray(data.reviews)
-   ? data.reviews
-   : [];
+    list.replaceChildren();
 
-  list.replaceChildren();
+$("count").textContent =
+      reviews.length + " опубликованных отзывов";
 
-  $("count").textContent =
-   reviews.length + " опубликованных отзывов";
+    $("average").textContent = reviews.length
+      ? (
+          reviews.reduce((sum,item)=>sum+Number(item.rating),0)
+          / reviews.length
+        ).toFixed(1) + "/5"
+      : "—";
 
-  $("average").textContent = reviews.length
-   ? (
-      reviews.reduce((sum,item)=>sum+Number(item.rating),0)
-      / reviews.length
-     ).toFixed(1) + "/5"
-   : "—";
+    if(reviews.length === 0){
+      list.textContent = "Пока отзывов нет.";
+      return;
+    }
 
-if(reviews.length === 0){
-   list.textContent = "Пока отзывов нет.";
-   return;
+    reviews.forEach(review=>{
+      addReviewCard(review,list);
+    });
+
+  }catch(error){
+
+    list.textContent =
+      "Не удалось загрузить отзывы: " + error.message;
+
   }
-
-  reviews.forEach(review=>{
-   addReviewCard(review,list);
-  });
-
- }catch(error){
-
-  list.textContent = "Не удалось загрузить отзывы: " + error.message;
-
- }
 
 }
 
-/* ЗАГРУЗКА МОДЕРАЦИИ */
+/* МОДЕРАЦИЯ */
 async function loadPending(){
 
- const box = $("pendingList");
+  const box = $("pendingList");
+  box.textContent = "Загружаем...";
 
- box.textContent = "Загружаем...";
+  try{
 
- try{
+    const data = await api("admin_list");
 
-  const data = await api("admin_list");
+    const reviews = Array.isArray(data.reviews)
+      ? data.reviews
+      : [];
 
-  const reviews = Array.isArray(data.reviews)
-   ? data.reviews
-   : [];
+    box.replaceChildren();
 
-  box.replaceChildren();
+    $("adminPanel").style.display = "block";
 
-  $("adminPanel").style.display = "block";
+    if(reviews.length === 0){
+      box.textContent = "Ожидающих отзывов нет.";
+      return;
+    }
 
-  if(reviews.length === 0){
-   box.textContent = "Ожидающих отзывов нет.";
-   return;
+    reviews.forEach(review=>{
+      addReviewCard(review,box,true);
+    });
+
+  }catch(error){
+
+    $("adminPanel").style.display = "none";
+    box.textContent = error.message;
+
   }
-
-  reviews.forEach(review=>{
-   addReviewCard(review,box,true);
-  });
-
- }catch(error){
-
-  $("adminPanel").style.display = "none";
-
-  box.textContent = error.message;
-
- }
 
 }
 
 /* ОДОБРЕНИЕ И ОТКЛОНЕНИЕ */
 async function moderate(id,decision,button){
 
- button.disabled = true;
+  button.disabled = true;
 
- try{
+  try{
 
-  await api("moderate",{
-   id:id,
-   decision:decision
-  });
+    await api("moderate",{
+      id:id,
+      decision:decision
+    });
 
-  say(
-   decision === "approve"
-    ? "Отзыв опубликован!"
-    : "Отзыв отклонён."
-  );
+    say(
+      decision === "approve"
+        ? "Отзыв опубликован!"
+        : "Отзыв отклонён."
+    );
 
-  await loadPending();
-  await loadReviews();
+    await loadPending();
+    await loadReviews();
 
- }catch(error){
+  }catch(error){
 
-  say("Ошибка модерации: " + error.message);
+    say("Ошибка модерации: " + error.message);
+    button.disabled = false;
 
-  button.disabled = false;
-
- }
+  }
 
 }
 
@@ -454,7 +438,7 @@ $("refresh").addEventListener("click",loadPending);
 loadReviews();
 
 if(initData){
- loadPending();
+  loadPending();
 }
 
 </script>
